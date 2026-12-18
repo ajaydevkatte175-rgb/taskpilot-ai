@@ -81,22 +81,35 @@ def deny_all(_: ApprovalRequest) -> Decision:
 
 
 class FaultInjector:
-    """Makes tool calls fail at random, for demos and tests.
+    """Makes a share of tool calls fail at random, for demos and tests.
 
-    'before' fails before the tool runs, like a timeout on the way out. 'after' lets the
-    tool run and then loses the reply, the case where a naive retry repeats the action."""
+    'before' fails before the tool runs, like a request that timed out on the way out.
+    'after' lets the tool run and then loses the reply: the action happened but the caller
+    can't tell, which is the case where a naive retry repeats it. 'both' picks either."""
 
     def __init__(self, rate: float, seed: int = 0, where: str = "both") -> None:
         if not 0 <= rate < 1:
             raise ValueError("rate must be in [0, 1)")
+        if where not in ("before", "after", "both"):
+            raise ValueError("where must be before, after or both")
         self.rate = rate
         self.where = where
         self.rng = random.Random(seed)
+        self._lose_reply = False
 
-    def maybe_fail(self, moment: str) -> None:
-        if self.where in (moment, "both") and self.rng.random() < self.rate:
-            what = "request timed out" if moment == "before" else "reply lost after the action"
-            raise TransientToolError(f"simulated failure: {what}")
+    def before_call(self) -> None:
+        self._lose_reply = False
+        if self.rng.random() >= self.rate:
+            return
+        moment = self.where if self.where != "both" else self.rng.choice(["before", "after"])
+        if moment == "before":
+            raise TransientToolError("simulated failure: request timed out")
+        self._lose_reply = True
+
+    def after_call(self) -> None:
+        if self._lose_reply:
+            self._lose_reply = False
+            raise TransientToolError("simulated failure: reply lost after the action")
 
 
 # ------------------------------------------------------------------ executor
@@ -114,6 +127,7 @@ class Executor:
         sleep: Callable[[float], None] = time.sleep,
         backoff_seconds: float = 0.2,
         use_idempotency_keys: bool = True,
+        on_step: Callable[[StepResult], None] | None = None,
     ) -> None:
         self.registry = registry
         self.workspace = workspace
@@ -123,6 +137,7 @@ class Executor:
         self.sleep = sleep
         self.backoff = backoff_seconds
         self.use_keys = use_idempotency_keys
+        self.on_step = on_step
 
     def run(self, plan: Plan, goal: str | None = None, spec: dict | None = None) -> RunRecord:
         run_id = self.audit.run_id
@@ -153,6 +168,8 @@ class Executor:
                     result = self._run_step(step, outputs, run_id)
                 results[step.id] = result
                 record.results.append(result)
+                if self.on_step:
+                    self.on_step(result)
                 if result.status == "succeeded" and result.output is not None:
                     outputs[step.id] = result.output
 
@@ -200,10 +217,10 @@ class Executor:
             result.attempts = attempt
             try:
                 if self.faults:
-                    self.faults.maybe_fail("before")
+                    self.faults.before_call()
                 output = tool.call(args, ctx)
                 if self.faults:
-                    self.faults.maybe_fail("after")
+                    self.faults.after_call()
             except TransientToolError as exc:
                 result.error = str(exc)
                 self.audit.record("attempt_failed", step.id, attempt=attempt, error=str(exc))

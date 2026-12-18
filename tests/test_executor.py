@@ -155,3 +155,15 @@ def test_delete_preview_lists_the_emails(ws, registry):
     run(ws, registry, CLEANUP, approver=lambda r: seen.append(r) or Decision(False, "test"))
     assert seen[0].preview["count"] == 3
     assert all("news@designweekly.example" in line for line in seen[0].preview["emails"])
+
+
+def test_fault_rate_is_the_share_of_calls_that_fail():
+    faults = FaultInjector(0.3, seed=1)
+    failed = 0
+    for _ in range(10_000):
+        try:
+            faults.before_call()
+            faults.after_call()
+        except Exception:
+            failed += 1
+    assert 0.28 < failed / 10_000 < 0.32
