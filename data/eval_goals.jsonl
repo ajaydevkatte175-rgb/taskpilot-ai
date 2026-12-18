@@ -1,0 +1,42 @@
+{"goal": "Email the Q3 sales summary to Priya", "expect": {"intent": "send_report", "topic": "Q3 sales", "recipients": ["Priya"]}}
+{"goal": "Send Priya and Rahul a summary of the Q4 sales sheet", "expect": {"intent": "send_report", "topic": "Q4 sales", "recipients": ["Priya", "Rahul"]}}
+{"goal": "email a summary of Q3 2025 sales to priya@bluepeak.example", "expect": {"intent": "send_report", "topic": "Q3 2025 sales", "recipients": ["priya@bluepeak.example"]}}
+{"goal": "Can you send the Q4 sales report to Dev Kapoor?", "expect": {"intent": "send_report", "topic": "Q4 sales", "recipients": ["Dev Kapoor"]}}
+{"goal": "Forward the Q3 sales figures to sara@harborline.example and Priya", "expect": {"intent": "send_report", "topic": "Q3 sales", "recipients": ["sara@harborline.example", "Priya"]}}
+{"goal": "Please email the sales summary to Rahul", "expect": {"intent": "send_report", "topic": "sales", "recipients": ["Rahul"]}}
+{"goal": "Send the summary to Priya", "expect_error": "what to summarise"}
+{"goal": "Schedule a 30 minute meeting with Rahul and sara@harborline.example next week about the brand refresh", "expect": {"intent": "schedule_meeting", "attendees": ["Rahul", "sara@harborline.example"], "duration_minutes": 30, "when": "next_week", "topic": "Brand refresh"}}
+{"goal": "Book a 1 hour call with Sam Patel tomorrow", "expect": {"intent": "schedule_meeting", "attendees": ["Sam Patel"], "duration_minutes": 60, "when": "tomorrow"}}
+{"goal": "set up a half-hour sync with Dev on Friday about hiring", "expect": {"intent": "schedule_meeting", "attendees": ["Dev"], "duration_minutes": 30, "when": "weekday:friday", "topic": "Hiring"}}
+{"goal": "Schedule a meeting with Sara on 12 March", "expect": {"intent": "schedule_meeting", "attendees": ["Sara"], "when": "monthday:3-12"}}
+{"goal": "Arrange a 45 min catch-up with Priya this week", "expect": {"intent": "schedule_meeting", "attendees": ["Priya"], "duration_minutes": 45, "when": "this_week"}}
+{"goal": "Can you organise a 2 hour planning meeting with Rahul, Priya and Dev on 2026-03-11?", "expect": {"intent": "schedule_meeting", "attendees": ["Rahul", "Priya", "Dev"], "duration_minutes": 120, "when": "date:2026-03-11"}}
+{"goal": "Schedule a meeting next week", "expect_error": "Who should be invited"}
+{"goal": "Put a call with Sara in the calendar for Thursday", "expect": {"intent": "schedule_meeting", "attendees": ["Sara"], "when": "weekday:thursday"}}
+{"goal": "Log unread emails from PrintHub in the vendor invoice tracker", "expect": {"intent": "log_emails", "sender": "PrintHub", "sheet": "vendor invoice tracker"}}
+{"goal": "Copy all invoices from PrintHub into the vendor invoice tracker sheet", "expect": {"intent": "log_emails", "sender": "PrintHub", "sheet": "vendor invoice tracker sheet", "unread_only": false}}
+{"goal": "Add new emails from billing@printhub.example to the invoice tracker", "expect": {"intent": "log_emails", "sender": "billing@printhub.example", "sheet": "invoice tracker"}}
+{"goal": "Record Sara's emails in the client feedback sheet", "expect": {"intent": "log_emails", "sender": "Sara", "sheet": "client feedback sheet"}}
+{"goal": "Track emails from PrintHub", "expect_error": "can't plan"}
+{"goal": "Log all emails from Design Weekly in the newsletter log sheet", "expect": {"intent": "log_emails", "sender": "Design Weekly", "sheet": "newsletter log sheet", "unread_only": false}}
+{"goal": "Delete Design Weekly newsletters older than 30 days", "expect": {"intent": "cleanup_emails", "sender": "Design Weekly", "older_than_days": 30}}
+{"goal": "Remove emails from news@designweekly.example older than 2 weeks", "expect": {"intent": "cleanup_emails", "sender": "news@designweekly.example", "older_than_days": 14}}
+{"goal": "Delete all my emails", "expect_error": "named sender"}
+{"goal": "Clean up newsletters from Design Weekly that are older than a month", "expect": {"intent": "cleanup_emails", "sender": "Design Weekly", "older_than_days": 30}}
+{"goal": "Trash the PrintHub emails", "expect": {"intent": "cleanup_emails", "sender": "PrintHub"}}
+{"goal": "Get rid of old emails from Priya", "expect": {"intent": "cleanup_emails", "sender": "Priya"}}
+{"goal": "Delete everything older than 90 days", "expect_error": "can't plan"}
+{"goal": "Share the onboarding guide with sara@harborline.example as a viewer", "expect": {"intent": "share_file", "file": "onboarding guide", "recipients": ["sara@harborline.example"]}}
+{"goal": "Share the brand refresh proposal with Sara and Dev so they can edit", "expect": {"intent": "share_file", "file": "brand refresh proposal", "recipients": ["Sara", "Dev"], "role": "editor"}}
+{"goal": "share Q4 2025 sales with Priya Nair as a commenter", "expect": {"intent": "share_file", "file": "Q4 2025 sales", "recipients": ["Priya Nair"], "role": "commenter"}}
+{"goal": "Give Rahul edit access to the budget review notes", "expect": {"intent": "share_file", "file": "budget review notes", "recipients": ["Rahul"], "role": "editor"}}
+{"goal": "Share the onboarding guide", "expect_error": "with whom"}
+{"goal": "Please share our brand refresh proposal with sam.dsouza@harborline.example", "expect": {"intent": "share_file", "file": "brand refresh proposal", "recipients": ["sam.dsouza@harborline.example"]}}
+{"goal": "Send the notes from the budget review meeting to everyone who attended", "expect": {"intent": "meeting_followup", "meeting": "budget review"}}
+{"goal": "Follow up on the budget review meeting by sending the notes to the attendees", "expect": {"intent": "meeting_followup", "meeting": "budget review"}}
+{"goal": "Email the budget review notes to the people who were in the meeting", "expect": {"intent": "meeting_followup", "meeting": "budget review"}}
+{"goal": "Share the minutes of the sprint planning call with the participants", "expect": {"intent": "meeting_followup", "meeting": "sprint planning"}}
+{"goal": "Send meeting notes to everyone", "expect_error": "Which meeting"}
+{"goal": "What's on my calendar tomorrow?", "expect_error": "can't plan"}
+{"goal": "Pay the PrintHub invoice", "expect_error": "can't plan"}
+{"goal": "Reply to Sara's email about the brand refresh", "expect_error": "can't plan"}
