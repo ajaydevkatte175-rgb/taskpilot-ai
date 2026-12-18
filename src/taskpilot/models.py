@@ -31,7 +31,8 @@ class ScheduleMeeting(_Spec):
     duration_minutes: int = Field(30, ge=5, le=480)
     when: str = Field(
         "next_week",
-        description="today, tomorrow, this_week, next_week, weekday:<name> or date:<YYYY-MM-DD>",
+        description="today, tomorrow, this_week, next_week, weekday:<name>, "
+        "date:<YYYY-MM-DD> or monthday:<month>-<day>",
     )
     topic: str = "Meeting"
 
