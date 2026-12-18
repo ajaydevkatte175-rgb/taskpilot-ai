@@ -1,0 +1,72 @@
+{
+  "now": "2026-03-02T09:00:00",
+  "owner": {"name": "Meera Iyer", "email": "meera@bluepeak.example"},
+  "working_hours": [9, 18],
+  "contacts": [
+    {"name": "Priya Nair", "email": "priya@bluepeak.example"},
+    {"name": "Rahul Mehta", "email": "rahul@bluepeak.example"},
+    {"name": "Dev Kapoor", "email": "dev@bluepeak.example"},
+    {"name": "Sam Patel", "email": "sam@bluepeak.example"},
+    {"name": "Sam DSouza", "email": "sam.dsouza@harborline.example"},
+    {"name": "Sara Khan", "email": "sara@harborline.example"},
+    {"name": "PrintHub Billing", "email": "billing@printhub.example"}
+  ],
+  "emails": [
+    {"id": "m-101", "from": "news@designweekly.example", "sender_name": "Design Weekly", "to": ["meera@bluepeak.example"], "subject": "Design Weekly #112: grids that breathe", "received": "2026-01-05T07:00:00"},
+    {"id": "m-102", "from": "news@designweekly.example", "sender_name": "Design Weekly", "to": ["meera@bluepeak.example"], "subject": "Design Weekly #113: colour in dark mode", "received": "2026-01-12T07:00:00"},
+    {"id": "m-103", "from": "billing@printhub.example", "sender_name": "PrintHub Billing", "to": ["meera@bluepeak.example"], "subject": "Invoice INV-2017 for January prints", "body": "Amount due: 18,400.00. Due in 15 days.", "received": "2026-01-29T11:20:00"},
+    {"id": "m-104", "from": "news@designweekly.example", "sender_name": "Design Weekly", "to": ["meera@bluepeak.example"], "subject": "Design Weekly #116: type pairing", "received": "2026-01-26T07:00:00"},
+    {"id": "m-105", "from": "priya@bluepeak.example", "sender_name": "Priya Nair", "to": ["meera@bluepeak.example"], "subject": "Q3 numbers look right to me", "received": "2026-02-20T15:05:00"},
+    {"id": "m-106", "from": "news@designweekly.example", "sender_name": "Design Weekly", "to": ["meera@bluepeak.example"], "subject": "Design Weekly #120: motion basics", "received": "2026-02-23T07:00:00"},
+    {"id": "m-107", "from": "sara@harborline.example", "sender_name": "Sara Khan", "to": ["meera@bluepeak.example"], "subject": "Feedback on the brand refresh", "body": "We like option B. Can we talk next week?", "received": "2026-02-26T18:30:00", "unread": true},
+    {"id": "m-108", "from": "billing@printhub.example", "sender_name": "PrintHub Billing", "to": ["meera@bluepeak.example"], "subject": "Invoice INV-2041 for February prints", "body": "Amount due: 22,150.00. Due in 15 days.", "received": "2026-02-27T10:15:00", "unread": true},
+    {"id": "m-109", "from": "billing@printhub.example", "sender_name": "PrintHub Billing", "to": ["meera@bluepeak.example"], "subject": "Invoice INV-2042 (rush order)", "body": "Amount due: 6,900.00. Due in 7 days.", "received": "2026-03-01T16:40:00", "unread": true}
+  ],
+  "files": [
+    {
+      "id": "sheet-q3-sales", "name": "Q3 2025 Sales", "kind": "sheet", "modified": "2025-10-03T10:00:00",
+      "columns": ["Month", "Client", "Amount"],
+      "rows": [
+        ["Jul", "Harborline", 120000], ["Jul", "Greenleaf Foods", 64000], ["Jul", "Orbit Fitness", 38000],
+        ["Aug", "Harborline", 95000], ["Aug", "Greenleaf Foods", 71000], ["Aug", "Orbit Fitness", 42500],
+        ["Sep", "Harborline", 133000], ["Sep", "Greenleaf Foods", 58000], ["Sep", "Orbit Fitness", 45000]
+      ]
+    },
+    {
+      "id": "sheet-q4-sales", "name": "Q4 2025 Sales", "kind": "sheet", "modified": "2026-01-06T10:00:00",
+      "columns": ["Month", "Client", "Amount"],
+      "rows": [
+        ["Oct", "Harborline", 128000], ["Oct", "Greenleaf Foods", 60000], ["Oct", "Orbit Fitness", 47000],
+        ["Nov", "Harborline", 141000], ["Nov", "Greenleaf Foods", 66500], ["Nov", "Orbit Fitness", 39000],
+        ["Dec", "Harborline", 97000], ["Dec", "Greenleaf Foods", 72000], ["Dec", "Orbit Fitness", 51000]
+      ]
+    },
+    {
+      "id": "sheet-vendor-invoices", "name": "Vendor Invoice Tracker", "kind": "sheet", "modified": "2026-02-02T09:30:00",
+      "columns": ["Received", "From", "Subject"],
+      "rows": [
+        ["2026-01-08", "billing@printhub.example", "Invoice INV-2009 for December prints"],
+        ["2026-01-29", "billing@printhub.example", "Invoice INV-2017 for January prints"]
+      ]
+    },
+    {
+      "id": "doc-onboarding", "name": "Onboarding Guide", "kind": "doc", "modified": "2026-01-15T12:00:00",
+      "content": "Welcome to Bluepeak Studio. Week one: set up your laptop, read the brand book, shadow a client call."
+    },
+    {
+      "id": "doc-budget-notes", "name": "Budget Review Notes", "kind": "doc", "modified": "2026-02-26T15:20:00",
+      "content": "Budget review, 26 Feb.\n- Print costs up 14% since Q3; ask PrintHub for volume pricing (Priya).\n- Hold new software spend until April (Rahul).\n- Next review: 26 March."
+    },
+    {
+      "id": "doc-brand-proposal", "name": "Brand Refresh Proposal", "kind": "doc", "modified": "2026-02-18T17:45:00",
+      "content": "Two directions for Harborline: A (editorial) and B (bold geometric)."
+    }
+  ],
+  "events": [
+    {"id": "ev-1", "title": "Budget review", "start": "2026-02-26T14:00:00", "end": "2026-02-26T15:00:00", "attendees": ["priya@bluepeak.example", "rahul@bluepeak.example", "dev@bluepeak.example"]},
+    {"id": "ev-2", "title": "Client call: Harborline", "start": "2026-03-02T10:00:00", "end": "2026-03-02T11:00:00", "attendees": ["sara@harborline.example"]},
+    {"id": "ev-3", "title": "Design critique", "start": "2026-03-03T09:00:00", "end": "2026-03-03T12:00:00", "attendees": ["priya@bluepeak.example", "dev@bluepeak.example"]},
+    {"id": "ev-4", "title": "Brand workshop", "start": "2026-03-09T09:00:00", "end": "2026-03-09T13:00:00", "attendees": ["rahul@bluepeak.example", "sara@harborline.example"]},
+    {"id": "ev-5", "title": "Sprint planning", "start": "2026-03-09T14:00:00", "end": "2026-03-09T15:00:00", "attendees": ["priya@bluepeak.example", "rahul@bluepeak.example"]}
+  ]
+}
