@@ -8,7 +8,7 @@ from datetime import timedelta
 from pydantic import BaseModel, ConfigDict, Field
 
 from .base import READ, Annotations, NotFound, Tool, ToolContext, ToolError
-from .workspace import Draft, SentMessage
+from .workspace import Draft, Email, SentMessage
 
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$"
 
@@ -93,11 +93,21 @@ class SendArgs(_Args):
     draft_id: str
 
 
+def _draft(ctx: ToolContext, draft_id: str) -> Draft:
+    draft = next((d for d in ctx.workspace.drafts if d.id == draft_id), None)
+    if draft is None:
+        raise NotFound(f"no draft {draft_id}")
+    return draft
+
+
+def preview_send(args: SendArgs, ctx: ToolContext) -> dict:
+    draft = _draft(ctx, args.draft_id)
+    return {"to": draft.to, "subject": draft.subject, "body": draft.body}
+
+
 def send_email(args: SendArgs, ctx: ToolContext) -> dict:
     ws = ctx.workspace
-    draft = next((d for d in ws.drafts if d.id == args.draft_id), None)
-    if draft is None:
-        raise NotFound(f"no draft {args.draft_id}")
+    draft = _draft(ctx, args.draft_id)
     if draft.sent_message_id is None:  # sending the same draft twice sends it once
         message = SentMessage(
             id=ws.new_id("msg"),
@@ -116,11 +126,24 @@ class IdsArgs(_Args):
     ids: list[str] = Field(min_length=1)
 
 
-def delete_emails(args: IdsArgs, ctx: ToolContext) -> dict:
+def _emails(ctx: ToolContext, ids: list[str]) -> list[Email]:
     by_id = {e.id: e for e in ctx.workspace.emails}
-    missing = [i for i in args.ids if i not in by_id]
+    missing = [i for i in ids if i not in by_id]
     if missing:
         raise NotFound(f"no emails with ids {missing}")
+    return [by_id[i] for i in ids]
+
+
+def preview_delete(args: IdsArgs, ctx: ToolContext) -> dict:
+    emails = _emails(ctx, args.ids)
+    return {
+        "count": len(emails),
+        "emails": [f"{e.received:%Y-%m-%d}  {e.sender}  {e.subject}" for e in emails],
+    }
+
+
+def delete_emails(args: IdsArgs, ctx: ToolContext) -> dict:
+    by_id = {e.id: e for e in _emails(ctx, args.ids)}
     for i in args.ids:
         by_id[i].trashed = True
     return {"trashed": len(args.ids), "ids": args.ids}
@@ -164,6 +187,7 @@ TOOLS = [
         SendArgs,
         send_email,
         Annotations(read_only=False, destructive=False, idempotent=True, open_world=True),
+        preview_send,
     ),
     Tool(
         "gmail.delete_emails",
@@ -172,6 +196,7 @@ TOOLS = [
         IdsArgs,
         delete_emails,
         Annotations(read_only=False, destructive=True, idempotent=True, open_world=False),
+        preview_delete,
     ),
     Tool(
         "gmail.mark_read",

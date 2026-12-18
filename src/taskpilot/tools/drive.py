@@ -81,6 +81,14 @@ class ShareArgs(_Args):
     role: Literal["viewer", "commenter", "editor"] = "viewer"
 
 
+def preview_share(args: ShareArgs, ctx: ToolContext) -> dict:
+    f = ctx.workspace.file(args.file_id)
+    if f is None:
+        raise NotFound(f"no file {args.file_id}")
+    return {"file": f.name, "share with": args.emails, "role": args.role,
+            "already shared with": sorted(f.shared_with)}  # fmt: skip
+
+
 def share_file(args: ShareArgs, ctx: ToolContext) -> dict:
     bad = [a for a in args.emails if not re.match(EMAIL_PATTERN, a)]
     if bad:
@@ -130,6 +138,7 @@ TOOLS = [
         ShareArgs,
         share_file,
         Annotations(read_only=False, destructive=False, idempotent=True, open_world=True),
+        preview_share,
     ),
     Tool(
         "sheets.read_rows",

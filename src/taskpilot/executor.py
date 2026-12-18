@@ -57,6 +57,7 @@ class ApprovalRequest:
     step_id: str
     tool: Tool
     args: dict[str, Any]
+    preview: dict[str, Any]  # what will happen, in readable terms
 
 
 @dataclass(frozen=True)
@@ -171,7 +172,8 @@ class Executor:
         try:
             tool = self.registry.get(step.tool)
             args = resolve(step.args, outputs)
-            tool.parse_args(args)  # bad arguments fail here, before any approval or call
+            # bad arguments fail here, before any approval or call
+            preview = tool.describe(args, ToolContext(self.workspace))
         except ToolError as exc:
             result.error = str(exc)
             self.audit.record("step_failed", step.id, tool=step.tool, error=result.error)
@@ -179,10 +181,10 @@ class Executor:
 
         if tool.needs_approval:
             self.audit.record(
-                "approval_requested", step.id, tool=tool.name, args=args,
+                "approval_requested", step.id, tool=tool.name, args=args, preview=preview,
                 args_sha256=fingerprint(args),
             )  # fmt: skip
-            decision = self.approver(ApprovalRequest(step.id, tool, args))
+            decision = self.approver(ApprovalRequest(step.id, tool, args, preview))
             if not decision.approved:
                 result.status = "rejected"
                 result.error = f"not approved ({decision.by})"

@@ -134,3 +134,24 @@ def test_audit_tampering_is_detected(ws, registry):
     for i, e in enumerate(renumbered, start=1):
         e["seq"] = i
     assert "follow" in verify(renumbered) or "changed" in verify(renumbered)
+
+
+def test_approval_preview_shows_the_email_not_the_draft_id(ws, registry):
+    seen = []
+
+    def approver(request):
+        seen.append(request)
+        return Decision(False, "test")
+
+    run(ws, registry, REPORT, approver=approver)
+    [request] = seen
+    assert request.args == {"draft_id": "draft-1"}
+    assert request.preview["to"] == ["priya@bluepeak.example"]
+    assert "Total Amount: 666,500.00" in request.preview["body"]
+
+
+def test_delete_preview_lists_the_emails(ws, registry):
+    seen = []
+    run(ws, registry, CLEANUP, approver=lambda r: seen.append(r) or Decision(False, "test"))
+    assert seen[0].preview["count"] == 3
+    assert all("news@designweekly.example" in line for line in seen[0].preview["emails"])

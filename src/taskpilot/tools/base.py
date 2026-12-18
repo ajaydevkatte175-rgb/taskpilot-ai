@@ -60,6 +60,7 @@ class ToolContext:
 
 
 Handler = Callable[[Any, ToolContext], dict[str, Any]]
+Preview = Callable[[Any, ToolContext], dict[str, Any]]
 
 
 @dataclass(frozen=True)
@@ -70,6 +71,7 @@ class Tool:
     input_model: type[BaseModel]
     handler: Handler
     annotations: Annotations
+    preview: Preview | None = None  # what a person approving the call needs to see
 
     @property
     def needs_approval(self) -> bool:
@@ -96,6 +98,12 @@ class Tool:
                 f"{'.'.join(str(p) for p in e['loc']) or 'args'}: {e['msg']}" for e in exc.errors()
             )
             raise ToolError(f"invalid arguments for {self.name}: {problems}") from None
+
+    def describe(self, args: dict[str, Any], ctx: ToolContext) -> dict[str, Any]:
+        """The effect of a call in readable terms, for the approval prompt: the email
+        that will go out rather than a draft id. Reads state, changes nothing."""
+        parsed = self.parse_args(args)
+        return self.preview(parsed, ctx) if self.preview else parsed.model_dump(mode="json")
 
     def call(self, args: dict[str, Any], ctx: ToolContext) -> dict[str, Any]:
         """Run the tool. A repeated idempotency key returns the first result without
