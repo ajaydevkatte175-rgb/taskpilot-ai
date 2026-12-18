@@ -1,0 +1,31 @@
+[project]
+name = "taskpilot-ai"
+version = "0.1.0"
+description = "Turns a plain-English goal into a checked task graph and runs it against mock Gmail, Drive, Sheets and Calendar tools, with human approval before anything is sent, shared or deleted"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10", "typer>=0.15", "rich>=13.9"]
+
+[project.scripts]
+taskpilot = "taskpilot.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "taskpilot"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
