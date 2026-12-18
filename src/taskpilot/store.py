@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import secrets
 from datetime import UTC, datetime
 from importlib import resources
@@ -11,8 +10,6 @@ from pathlib import Path
 from .models import RunRecord
 from .tools.workspace import Workspace
 
-DEFAULT_DIR = Path(os.environ.get("TASKPILOT_STATE_DIR", ".taskpilot"))
-
 
 def fixture_text() -> str:
     """The starting workspace shipped with the package."""
@@ -20,7 +17,7 @@ def fixture_text() -> str:
 
 
 class Store:
-    def __init__(self, root: Path = DEFAULT_DIR) -> None:
+    def __init__(self, root: Path) -> None:
         self.root = root
         self.workspace_path = root / "workspace.json"
         self.runs_dir = root / "runs"
