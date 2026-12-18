@@ -33,8 +33,8 @@ class SearchFilesArgs(_Args):
 
 
 def search_files(args: SearchFilesArgs, ctx: ToolContext) -> dict:
-    """Rank files by how many query words their name contains; newest wins a tie.
-    Every query word has to appear, so 'Q1 sales' doesn't quietly match 'Q3 Sales'."""
+    """Files whose name contains every query word, newest first. Requiring every word
+    means 'Q1 sales' finds nothing rather than quietly matching 'Q3 Sales'."""
     wanted = _words(args.query)
     if not wanted:
         raise ToolError(f"query {args.query!r} has no searchable words")
